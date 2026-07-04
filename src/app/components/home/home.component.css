@@ -1,0 +1,76 @@
+.content {
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.small-input {
+  width: 70%;
+  height: 32px;
+  font-size: 11px;
+  min-height: 25px;
+}
+.form-label {
+  font-weight: 500;
+  font-size: 11px;
+}
+.containers{
+  width: 32%;
+  margin: 10px 0px;
+}
+.overlay {
+  position:absolute;
+  top: -22px;
+  right:0;
+}
+
+.form-control-sm {
+    height: 25px;
+    min-height: 25px;
+}
+
+
+.billing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 6px 12px;
+    align-items: center;
+}
+
+.billing-grid label {
+    font-size: 9px;
+    font-weight: 500;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.billing-grid .form-control {
+    height: 26px;
+    font-size: 11px;
+}
+
+.overlay {
+    position: absolute;
+    top: -18px;
+    right: 0;
+}
+
+.billing-grid label {
+    font-size: 9px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.full-width-label {
+    grid-column: 1 / 2;
+}
+
+.full-width-input {
+    grid-column: 2 / 5;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}

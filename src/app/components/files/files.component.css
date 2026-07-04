@@ -1,0 +1,61 @@
+.content {
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.box-model {
+  border-radius: 10px;
+  padding: 20px;
+  margin:10px;
+
+}
+
+.box-model h5 {
+  font-weight: 600;
+}
+
+.form-label {
+  font-weight: 500;
+  font-size: 11px;
+}
+
+.form-control {
+  height: 30px;
+  border-radius: 3px;
+}
+
+.button-group {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.targets {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.target-item {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.small-input {
+  width: 70%;
+  height: 32px;
+  font-size: 14px;
+}
+
+.small-input-2 {
+  width: 50%;
+  height: 32px;
+  font-size: 14px;
+}
+.input-size{
+  width: 20%;
+}

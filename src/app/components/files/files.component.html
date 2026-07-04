@@ -1,0 +1,186 @@
+<div>
+
+    <form #f="ngForm" (ngSubmit)="onSubmit()">
+        <div class="box-model border shadow-lg p-3 bg-body">
+            <h5 class="text-center">MANIFEST - OUTWARD</h5>
+            <div class="targets">
+
+                <div class="target-item d-flex align-items-center gap-2 py-2">
+                    <h6 class="mb-0 d-flex align-items-center form-label" style="height:40px;">
+                        Total pcs:
+                    </h6>
+                    <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center"
+                        style="width:25px; height:25px;">
+                        {{TotalPcs}}
+                    </div>
+                </div>
+
+                <div class="target-item d-flex align-items-center gap-2 py-2">
+                    <h6 class="mb-0 d-flex align-items-center form-label" style="height:40px;">
+                        Total weight:
+                    </h6>
+                    <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center"
+                        style="width:25px; height:25px;">
+                        {{TotalWeight}}
+                    </div>
+                </div>
+
+                <div class="target-item d-flex align-items-center gap-2 py-2">
+                    <h6 class="mb-0 d-flex align-items-center" style="height:40px;">
+                        Total ctn:
+                    </h6>
+                    <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center"
+                        style="width:25px; height:25px;">
+                        {{TotalCn}}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-4 my-3 d-flex justify-content-between" style="align-items: center;">
+                    <label style="font-weight: 500; font-size: 11px;">Manifest Date <span class="text-danger">*</span></label>
+                    <input type="date" name="ManifestDate" aria-label="small"
+                        class="form-control small-input form-control-sm" [(ngModel)]="ManifestDate">
+                </div>
+
+                <div class="col-md-4 my-3 d-flex justify-content-between" style="align-items: center;">
+                    <label style="font-weight: 500; font-size: 11px;">To Gateway <span class="text-danger">*</span></label>
+                    <select name="tags" class="form-control small-input form-control-sm" [(ngModel)]="tags">
+                        <option value="all" selected>All</option>
+                        <option value="news">News</option>
+                        <option value="tech">Tech</option>
+                        <option value="sports">Sports</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 my-3 d-flex justify-content-between" style="align-items: center;">
+                    <label style="font-weight: 500; font-size: 11px;">Coloader <span class="text-danger">*</span></label>
+                    <select name="colader" class="form-control small-input form-control-sm" [(ngModel)]="colader">
+                        <option value="all" selected>All</option>
+
+                        <option value="news">News</option>
+                        <option value="tech">Tech</option>
+                        <option value="sports">Sports</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 my-3 d-flex justify-content-between" style="align-items: center;">
+                    <label style="font-weight: 500; font-size: 11px;">Service Type <span class="text-danger">*</span></label>
+                    <select name="ServiceType" class="form-control small-input form-control-sm"
+                        [(ngModel)]="ServiceType">
+                        <option value="all" selected>All</option>
+
+                        <option value="news">News</option>
+                        <option value="tech">Tech</option>
+                        <option value="sports">Sports</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 my-3 d-flex justify-content-between" style="align-items: center;">
+                    <label style="font-weight: 500; font-size: 11px;">City Name <span class="text-danger">*</span></label>
+                    <input type="text" name="CityName" class="form-control small-input form-control-sm"
+                        [(ngModel)]="CityName" placeholder="Enter city name">
+                </div>
+
+                <div class="col-md-4 my-3 d-flex justify-content-between" style="align-items: center;">
+                    <label style="font-weight: 500; font-size: 11px;">Manifest No. <span class="text-danger">*</span></label>
+                    <input type="text" name="ManifestNo" class="form-control small-input form-control-sm"
+                        [(ngModel)]="ManifestNo" placeholder="Enter manifest number">
+                </div>
+
+                <div class="col-md-4 my-3 d-flex justify-content-between" style="align-items: center;">
+                    <label style="font-weight: 500; font-size: 11px;">CD No. </label>
+                    <input type="number" name="CDNo" class="form-control small-input form-control-sm" [(ngModel)]="CDNo"
+                        placeholder="Enter CD No">
+                </div>
+
+                <div class="col-md-4 my-3 d-flex justify-content-between" style="align-items: center;">
+                    <label style="font-weight: 500; font-size: 11px;">Dty Partner <span class="text-danger">*</span></label>
+                    <select name="DtyPartner" class="form-control small-input form-control-sm" [(ngModel)]="DtyPartner">
+                        <option value="all">All</option>
+
+                        <option value="news">News</option>
+                        <option value="tech">Tech</option>
+                        <option value="sports">Sports</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="box-model border shadow-lg p-3 bg-body">
+
+            <h5>CONSIGNMENT DETAILS</h5>
+
+            <div class="row">
+
+                <div class="input-size my-3">
+                    <label style="font-weight: 500; font-size: 11px;">AWD No. <span class="text-danger">*</span></label>
+                    <input type="number" name="AWDNo" class="form-control  small-input-2 form-control-sm"
+                        [(ngModel)]="AWDNo" placeholder="Enter AWD No">
+                </div>
+
+                <div class="input-size my-3">
+                    <label style="font-weight: 500; font-size: 11px;">Destination <span class="text-danger">*</span></label>
+                    <select name="destination" class="form-control small-input-2 form-control-sm"
+                        [(ngModel)]="destination">
+                        <option value="all" selected>All</option>
+
+                        <option value="news">News</option>
+                        <option value="tech">Tech</option>
+                        <option value="sports">Sports</option>
+                    </select>
+                </div>
+
+                <div class="input-size my-3">
+                    <label style="font-weight: 500; font-size: 11px;">Pincode <span class="text-danger">*</span></label>
+                    <input type="text" name="PinCode" class="form-control small-input-2 form-control-sm"
+                        [(ngModel)]="PinCode" placeholder="Pincode">
+                </div>
+
+                <div class="input-size my-3">
+                    <label style="font-weight: 500; font-size: 11px;">Pcs <span class="text-danger">*</span></label>
+                    <input type="text" name="PCS" class="form-control small-input-2 form-control-sm" [(ngModel)]="PCS"
+                        placeholder="PCS">
+                </div>
+
+                <div class="input-size my-3">
+                    <label style="font-weight: 500; font-size: 11px;">Weight <span  class="text-danger">*</span></label>
+                    <input type="text" name="Weight" class="form-control small-input-2 form-control-sm"
+                        [(ngModel)]="Weight" placeholder="Weight">
+                </div>
+
+            </div>
+
+            <div class="button-group">
+
+                <button class="btn btn-primary btn-sm text-white form-label" type="submit">Submit</button>
+                <button class="btn btn-primary btn-sm text-white form-label" type="button">Print</button>
+                <button class="btn btn-primary btn-sm text-white form-label" type="button">New Manifest</button>
+                <button class="btn btn-primary btn-sm text-white form-label" type="button">View Manifest</button>
+                <button class="btn btn-primary btn-sm text-white form-label" type="button">Update</button>
+                <button class="btn btn-primary btn-sm text-white form-label" type="button">Delete</button>
+                <button class="btn btn-primary btn-sm text-white form-label" type="button">Refresh</button>
+                <button class="btn btn-primary btn-sm text-white form-label" type="button">Export</button>
+
+            </div>
+            
+        </div>
+
+
+    </form>
+    <p *ngIf="submitted" class="text-success mt-3">
+        Submitted Successfully!
+    </p>
+    <div class="row bg-primary d-flex mx-1 justify-content-between form-label">
+        <div class="col-sm-1 text-white text-sm p-2 border border-white">S No</div>
+        <div class="col-sm-1 text-white text-sm p-2 border border-white">AWB No</div>
+        <div class="col-sm-1 text-white text-sm p-2 border border-white">Pcs</div>
+        <div class="col-sm-1 text-white text-sm p-2 border border-white">Wgt</div>
+        <div class="col-sm-2 text-white text-sm p-2 border border-white">Destination</div>
+        <div class="col-sm-2 text-white text-sm p-2 border border-white">Pincode</div>
+        <div class="col-sm-2 text-white text-sm p-2 border border-white">Manifest No</div>
+        <div class="col-sm-2 text-white text-sm p-2 border border-white">Desc of goods</div>
+
+    </div>
+</div>

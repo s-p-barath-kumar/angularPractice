@@ -1,0 +1,158 @@
+<div>
+    <div class="box-model border shadow-lg">
+
+        <div class="d-flex justify-content-end mb-2">
+
+            <button class="btn btn-primary" (click)="openFilterModal()">
+                <i class="fa fa-filter"></i> Filter
+            </button>
+
+        </div>
+        <div class="table-responsive">
+
+            <table class="table">
+
+                <thead>
+                    <tr>
+                        <th>HAWB ID</th>
+                        <th>HAWB No</th>
+                        <th>Ref No</th>
+                        <th>Hawb Date</th>
+                        <th>Origin Name</th>
+                        <th>Sender Name</th>
+                        <th>Total Carton</th>
+                        <th>Total Weight</th>
+                        <th>Printing Status</th>
+                        <th>Po Quantity</th>
+                        <th>Pi Assigned Qty</th>
+                        <th>Pi Remaining Qty</th>
+                        <th>Rem Percent</th>
+                        <th>Progress Color</th>
+                        <th>Total Amount</th>
+                        <th>UOM</th>
+                        <th>Remarks</th>
+                        <th>Po Details</th>
+                        <th>CGST</th>
+                        <th>IGST</th>
+                        <th>Taxable</th>
+                        <th>Attach File</th>
+                        <th>Cancel Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr *ngFor="let row of dataSource; let i = index">
+                        <td>{{ row.hawb_id || '-' }}</td>
+                        <td>{{ row.hawb_no || '-' }}</td>
+                        <td>{{ row.reference_no || '-' }}</td>
+                        <td>{{ row.hawb_date || '-' }}</td>
+                        <td>{{ row.origin_name || '-' }}</td>
+                        <td>{{ row.sender_name || '-' }}</td>
+                        <td>{{ row.total_carton || '-' }}</td>
+                        <td>{{ row.total_weight || '-' }}</td>
+                        <td>{{ row.printing_status || '-' }}</td>
+                        <td>{{ row.po_quantity || '-' }}</td>
+                        <td>{{ row.pi_assigned_qty || '-' }}</td>
+                        <td>{{ row.pi_remaining_qty || '-' }}</td>
+                        <td>{{ row.remPercentage || '-' }}</td>
+                        <td>{{ row.progress_color || '-' }}</td>
+                        <td>{{ row.total_amount || '-' }}</td>
+                        <td>{{ row.uom || '-' }}</td>
+                        <td>{{ row.remarks || '-' }}</td>
+                        <td>{{ row.po_details || '-' }}</td>
+                        <td>{{ row.CGST || '-' }}</td>
+                        <td>{{ row.IGST || '-' }}</td>
+                        <td>{{ row.taxable || '-' }}</td>
+                        <td>{{ row.attach_file || '-' }}</td>
+                        <td>{{ row.cancel_status || '-' }}</td>
+
+                    </tr>
+
+                    <tr *ngIf="dataSource.length === 0">
+                        <td colspan="7" class="no-data">
+                            No Records Found
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+    <div class="modal fade" id="filterModal" #filterModal tabindex="-1">
+        <div class="modal-dialog modal-lg">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Invoice Filters</h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label>Invoice No</label>
+
+                            <input type="text" class="form-control" [(ngModel)]="filters.invoiceNo">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Client</label>
+
+                            <input type="text" class="form-control" [(ngModel)]="filters.client">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Item</label>
+
+                            <input type="text" class="form-control" [(ngModel)]="filters.item">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>GST</label>
+
+                            <input type="text" class="form-control" [(ngModel)]="filters.gst">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>From Date</label>
+
+                            <input type="date" class="form-control" [(ngModel)]="filters.fromDate">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>To Date</label>
+
+                            <input type="date" class="form-control" [(ngModel)]="filters.toDate">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button class="btn btn-secondary" (click)="clearFilters()">
+                        Clear
+                    </button>
+
+                    <button class="btn btn-primary" (click)="applyFilters()" data-bs-dismiss="modal">
+                        Apply Filter
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>

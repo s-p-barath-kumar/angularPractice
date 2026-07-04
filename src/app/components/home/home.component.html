@@ -1,0 +1,326 @@
+<form #f="ngForm" (ngSubmit)="onSubmit()">
+
+    <div class="row d-flex justify-content-around m-1">
+        <div class="containers box-model border shadow-lg  p-2 bg-body">
+            <div class="row position-relative">
+
+                <div class="overlay">
+                    <span
+                        style="color: #fff; font-size: 9px; background-color: #1d70ec; padding: 5px; border-radius: 2px;">CONSIGNMENT
+                        DETAILS</span>
+                </div>
+
+                <div class="d-flex justify-content-evenly pt-3">
+
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input " type="radio" name="flexRadioDefault" id="flexRadioDefault1">
+                        <label class="form-check-label form-label" for="flexRadioDefault1">
+                            Manual CD
+                        </label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault2"
+                            checked>
+                        <label class="form-check-label form-label" for="flexRadioDefault2">
+                            Auto CD
+                        </label>
+                    </div>
+                </div>
+                <div class="billing-grid p-t">
+
+                    <label class="full-width-label">AWB No. <span class="text-danger">*</span></label>
+                    <input type="text" name="AWBNo" aria-label="small"
+                        class="form-control full-width-input form-control-sm" [(ngModel)]="AWBNo">
+
+                    <label class="full-width-label">Customer Name <span class="text-danger">*</span></label>
+                    <select name="CustomerName" class="form-control full-width-input form-control-sm"
+                        [(ngModel)]="CustomerName">
+                        <option value="all" selected>All</option>
+                        <option value="news">News</option>
+                        <option value="tech">Tech</option>
+                        <option value="sports">Sports</option>
+                    </select>
+
+                    <label class="full-width-label">Origin <span class="text-danger">*</span></label>
+                    <select name="Origin" class="form-control full-width-input form-control-sm" [(ngModel)]="Origin">
+                        <option value="all" selected>All</option>
+                        <option value="news">News</option>
+                        <option value="tech">Tech</option>
+                        <option value="sports">Sports</option>
+                    </select>
+
+                    <label class="full-width-label">Service Type <span class="text-danger">*</span></label>
+                    <select name="ServiceType" class="form-control full-width-input form-control-sm"
+                        [(ngModel)]="ServiceType">
+                        <option value="all" selected>All</option>
+
+                        <option value="news">News</option>
+                        <option value="tech">Tech</option>
+                        <option value="sports">Sports</option>
+                    </select>
+
+                    <label class="full-width-label">Pincode</label>
+                    <input type="number" name="Pincode" aria-label="small"
+                        class="form-control full-width-input form-control-sm" [(ngModel)]="Pincode">
+
+                    <label class="full-width-label">Service Type <span class="text-danger">*</span></label>
+                    <select name="ServiceType" class="form-control full-width-input form-control-sm"
+                        [(ngModel)]="ServiceType">
+                        <option value="all" selected>All</option>
+
+                        <option value="news">News</option>
+                        <option value="tech">Tech</option>
+                        <option value="sports">Sports</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="containers box-model border shadow-lg  p-2 bg-body">
+
+            <div class="row position-relative">
+                <div class="overlay"><span
+                        style="color: #fff; font-size: 9px; background-color: #1d70ec; padding: 5px; border-radius: 2px;">CONSIGNOR
+                        DETAILS</span></div>
+
+                <div class="billing-grid pt-3">
+
+                    <label class="full-width-label">Consignor Name <span class="text-danger">*</span></label>
+                    <input type="text" name="CNName" aria-label="small"
+                        class="form-control full-width-input form-control-sm" [(ngModel)]="CNName">
+
+
+                    <label class="full-width-label">City <span class="text-danger">*</span></label>
+                    <input type="text" name="CNCity" aria-label="small"
+                        class="form-control full-width-input form-control-sm" [(ngModel)]="CNCity">
+
+
+                    <label class="full-width-label">Address </label>
+                    <input type="text" name="CNAddress" aria-label="small"
+                        class="form-control full-width-input form-control-sm" [(ngModel)]="CNAddress">
+
+                    <label class="full-width-label">Mobile No </label>
+                    <input type="text" name="CNMobile" aria-label="small"
+                        class="form-control full-width-input form-control-sm" [(ngModel)]="CNMobile">
+
+                    <label class="full-width-label">Pincode </label>
+                    <input type="text" name="CNPincode" aria-label="small"
+                        class="form-control full-width-input form-control-sm" [(ngModel)]="CNPincode">
+
+                    <label class="full-width-label">State </label>
+                    <input type="text" name="CNState" aria-label="small"
+                        class="form-control full-width-input form-control-sm" [(ngModel)]="CNState">
+
+                </div>
+            </div>
+        </div>
+
+        <div class="containers box-model border shadow-lg  p-2 bg-body">
+
+            <div class="row position-relative">
+                <div class="overlay"><span
+                        style="color: #fff; font-size: 9px; background-color: #1d70ec; padding: 5px; border-radius: 2px;">CONSIGNEE
+                        DETAILS</span></div>
+
+                <div class="billing-grid pt-3">
+
+                    <label class=" full-width-label">Consignee Name</label>
+                    <input type="text" name="CEName" aria-label="small"
+                        class="form-control full-width-input form-control-sm" [(ngModel)]="CEName">
+
+                    <label class=" full-width-label">City <span class="text-danger">*</span></label>
+                    <input type="text" name="CECity" aria-label="small"
+                        class="form-control full-width-input form-control-sm" [(ngModel)]="CECity">
+
+                    <label class=" full-width-label">Address </label>
+                    <input type="text" name="CEAddress" aria-label="small"
+                        class="form-control full-width-input form-control-sm" [(ngModel)]="CEAddress">
+
+                    <label class=" full-width-label">Mobile No </label>
+                    <input type="text" name="CEMobile" aria-label="small"
+                        class="form-control full-width-input form-control-sm" [(ngModel)]="CEMobile">
+
+                    <label class=" full-width-label">State </label>
+                    <input type="text" name="CEState" aria-label="small"
+                        class="form-control full-width-input form-control-sm" [(ngModel)]="CEState">
+                </div>
+            </div>
+        </div>
+
+        <div class="containers box-model border shadow-lg  p-2 bg-body">
+            <div class="row position-relative">
+
+                <div class="overlay"><span
+                        style="color: #fff; font-size: 9px; background-color: #1d70ec; padding: 5px; border-radius: 2px;">SHIPMENT
+                        DETAILS</span>
+                </div>
+
+                <div class="billing-grid pt-3">
+
+                    <label>Tot Pcs<span class="text-danger">*</span></label>
+                    <input type="text" name="TotPcs" aria-label="small" class="form-control  form-control-sm"
+                        [(ngModel)]="TotPcs">
+
+                    <label>Actual Wgt<span class="text-danger">*</span></label>
+                    <input type="text" name="ActualWgt" aria-label="small" class="form-control  form-control-sm"
+                        [(ngModel)]="ActualWgt">
+
+                    <label>Volumetric Wgt(kg). <span class="text-danger">*</span></label>
+                    <input type="text" name="TotalCn" aria-label="small" class="form-control full-width-input "
+                        [(ngModel)]="TotalCn">
+
+                    <label>Invoice Value<span class="text-danger">*</span></label>
+                    <input type="text" name="InvoiceValue" aria-label="small" class="form-control form-control-sm"
+                        [(ngModel)]="InvoiceValue">
+
+                    <label>Invoice Number<span class="text-danger">*</span></label>
+                    <input type="text" name="InvoiceNumber" aria-label="small" class="form-control form-control-sm"
+                        [(ngModel)]="InvoiceNumber">
+
+
+                    <label class="full-width-label">Remarks <span class="text-danger">*</span></label>
+                    <input type="text" name="Remarks" aria-label="small"
+                        class="form-control full-width-input form-control-sm" [(ngModel)]="Remarks">
+
+                    <label class="full-width-label">Booking Date <span class="text-danger">*</span></label>
+                    <input type="date" name="BookingDate" aria-label="small"
+                        class="form-control full-width-input form-control-sm" [(ngModel)]="BookingDate">
+
+                    <label class="full-width-label">EwaybillNo <span class="text-danger">*</span></label>
+                    <input type="number" name="EwayBillNo" aria-label="small" class="form-control full-width-input"
+                        [(ngModel)]="EwayBillNo">
+
+                    <label class="full-width-label">Product Catagory<span class="text-danger">*</span></label>
+                    <select name="ProductCatagory" class="form-control form-control-sm full-width-input"
+                        [(ngModel)]="ProductCatagory">
+                        <option>CREDIT</option>
+                        <option>CASH</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="containers box-model border shadow-lg p-2 bg-body">
+
+            <div class="row position-relative">
+
+                <div class="overlay">
+                    <span style="color:#fff;font-size:9px;background-color:#1d70ec;padding:5px;border-radius:2px;">
+                        BILLING DETAILS
+                    </span>
+                </div>
+
+                <div class="billing-grid pt-3">
+                    <label>Payment Mode <span class="text-danger">*</span></label>
+                    <select name="PaymentMode" class="form-control form-control-sm" [(ngModel)]="PaymentMode">
+                        <option>CREDIT</option>
+                        <option>CASH</option>
+                    </select>
+
+                    <label>Chargeable Wgt(kg)</label>
+                    <input type="text" class="form-control form-control-sm" [(ngModel)]="ChargeableWeight">
+
+                    <label>Rate Per Kg</label>
+                    <input type="text" class="form-control form-control-sm" [(ngModel)]="RatePerKg">
+
+                    <label>Freight Amt</label>
+                    <input type="text" class="form-control form-control-sm" [(ngModel)]="FreightAmt">
+
+                    <label>FSC Amt</label>
+                    <input type="text" class="form-control form-control-sm" [(ngModel)]="FSCAmt">
+
+                    <label>Other Charge</label>
+                    <input type="text" class="form-control form-control-sm" [(ngModel)]="OtherCharge">
+
+                    <label>Total Amt</label>
+                    <input type="text" class="form-control form-control-sm" [(ngModel)]="TotalAmt">
+
+                    <label>IGST</label>
+                    <input type="text" class="form-control form-control-sm" [(ngModel)]="IGST">
+
+                    <label>CGST</label>
+                    <input type="text" class="form-control form-control-sm" [(ngModel)]="CGST">
+
+                    <label>SGST</label>
+                    <input type="text" class="form-control form-control-sm" [(ngModel)]="SGST">
+
+                    <label class="full-width-label">Net Total Amt</label>
+                    <input type="text" class="form-control form-control-sm full-width-input" [(ngModel)]="NetTotalAmt">
+
+                </div>
+            </div>
+        </div>
+
+        <div class="containers box-model border shadow-lg p-2 bg-body">
+            <div class="row position-relative">
+
+                <div class="overlay">
+                    <span style="color:#fff;font-size:9px;background-color:#1d70ec;padding:5px;border-radius:2px;">
+                        INFO DETAILS
+                    </span>
+                </div>
+
+                <div class="billing-grid pt-3">
+
+                    <label class="full-width-label">Company Name</label>
+                    <select name="CompanyName" class="form-control full-width-input form-control-sm"
+                        [(ngModel)]="CompanyName">
+                        <option>BH EXPRESS</option>
+                    </select>
+
+                    <label>Invoice Currency</label>
+                    <select name="InvoiceCurrency" class="form-control form-control-sm" [(ngModel)]="InvoiceCurrency">
+                        <option>INR</option>
+                        <option>USD</option>
+                    </select>
+
+                    <label>Door delivery</label>
+                    <select name="DoorDelivery" class="form-control form-control-sm" [(ngModel)]="DoorDelivery">
+                        <option>INR</option>
+                        <option>USD</option>
+                    </select>
+
+                    <label class="full-width-label">Billing Branch</label>
+                    <input type="text" name="BillingBranch" class="form-control  full-width-input form-control-sm"
+                        [(ngModel)]="BillingBranch">
+
+
+                    <label class="full-width-label">Freight Charge By</label>
+                    <select name="FreightChargeBy" class="form-control  full-width-input form-control-sm"
+                        [(ngModel)]="FreightChargeBy">
+                        <option>CONSIGNOR</option>
+                        <option>CONSIGNEE</option>
+                    </select>
+
+                    <label class="full-width-label">DOC Type</label>
+                    <select name="DocType" class="form-control  full-width-input form-control-sm" [(ngModel)]="DocType">
+                        <option>NON_DOCUMENTS</option>
+                        <option>DOCUMENTS</option>
+                    </select>
+
+
+                    <label class="full-width-label">Booked By</label>
+                    <input type="text" name="BookedBy" class="form-control full-width-input form-control-sm"
+                        [(ngModel)]="BookedBy">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="button-group">
+        <button class="btn btn-primary btn-sm text-white form-label" type="submit">Submit</button>
+        <button class="btn btn-primary btn-sm text-white form-label" type="button">Print</button>
+        <button class="btn btn-primary btn-sm text-white form-label" type="button">New Manifest</button>
+        <button class="btn btn-primary btn-sm text-white form-label" type="button">View Manifest</button>
+        <button class="btn btn-primary btn-sm text-white form-label" type="button">Update</button>
+        <button class="btn btn-primary btn-sm text-white form-label" type="button">Delete</button>
+        <button class="btn btn-primary btn-sm text-white form-label" type="button">Refresh</button>
+        <button class="btn btn-primary btn-sm text-white form-label" type="button">Export</button>
+    </div>
+
+</form>
+<p *ngIf="submitted" class="text-success mt-3">
+    Submitted Successfully!
+</p>

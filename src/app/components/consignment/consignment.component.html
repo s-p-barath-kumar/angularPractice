@@ -1,0 +1,184 @@
+<div class="box-model border shadow-lg bg-body">
+
+    <h5 class="text-center">CONSIGNMENT BRANCH INSCAN</h5>
+    <div class="row">
+
+        <div class="col-lg-5">
+            <mat-card>
+
+                <mat-card-content>
+
+                    <div class="row">
+
+                        <!-- <div class="col-md-6 mb-3">
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <mat-label>Inscan Date</mat-label>
+                                        <input matInput type="datetime-local">
+                                    </mat-form-field>
+                                </div> -->
+
+                        <div class="col-md-6 my-3 justify-content-between" style="align-items: center;">
+                            <label style="font-weight: 500; font-size: 11px; display: flex;">Inscan Date <span
+                                    class="text-danger">*</span></label>
+                            <input type="date" name="InscanDate" class="form-control small-input form-control-sm">
+                        </div>
+
+                        <div class="col-md-6 my-3">
+                            <div class="d-flex justify-content-evenly pt-3">
+
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input " type="radio" name="flexRadioDefault"
+                                        id="flexRadioDefault1">
+                                    <label class="form-check-label form-label" for="flexRadioDefault1">
+                                        Manual CD
+                                    </label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="flexRadioDefault"
+                                        id="flexRadioDefault2" checked>
+                                    <label class="form-check-label form-label" for="flexRadioDefault2">
+                                        Auto CD
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+                        <!-- 
+                                <div class="col-md-6 mb-3">
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <mat-label>AWB No</mat-label>
+                                        <input matInput>
+                                    </mat-form-field>
+                                </div>
+        
+                                <div class="col-md-6 mb-3">
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <mat-label>Reason</mat-label>
+        
+                                        <mat-select>
+                                            <mat-option value="1">
+                                                Damage
+                                            </mat-option>
+        
+                                            <mat-option value="2">
+                                                Missing
+                                            </mat-option>
+                                        </mat-select>
+        
+                                    </mat-form-field>
+                                </div> -->
+
+                        <div class="col-md-6 my-3">
+                            <label style="font-weight: 500; font-size: 11px;">AWB No</label>
+                            <input type="number" name="name" class="form-control  small-input-2 form-control-sm"
+                                placeholder="Enter AWB No">
+                        </div>
+
+                        <div class="col-md-6 my-3">
+                            <label style="font-weight: 500; font-size: 11px;">Reason</label>
+                            <select name="Reason" class="form-control small-input-2 form-control-sm">
+                                <option value="all" selected>All</option>
+
+                                <option value="news">News</option>
+                                <option value="tech">Tech</option>
+                                <option value="sports">Sports</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="button-group">
+
+                        <button class="btn btn-primary btn-sm text-white form-label" type="submit">Save</button>
+                        <button class="btn btn-primary btn-sm text-white form-label" type="button">Update</button>
+                        <button class="btn btn-primary btn-sm text-white form-label" type="button">Reset</button>
+                        <button class="btn btn-primary btn-sm text-white form-label" type="button">Flight
+                            Details</button>
+                    </div>
+
+                </mat-card-content>
+
+            </mat-card>
+        </div>
+
+        <div class="col-lg-7">
+            <mat-card>
+                <mat-card-content>
+
+                    <div class="table-responsive">
+
+                        <table mat-table [dataSource]="dataSource" class="mat-elevation-z2 w-100">
+
+                            <ng-container matColumnDef="item_id">
+                                <th mat-header-cell *matHeaderCellDef>
+                                    ID
+                                </th>
+                                <td mat-cell *matCellDef="let row; let i = index">
+                                    {{row.item_id}}
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="item_description">
+                                <th mat-header-cell *matHeaderCellDef>
+                                    Item
+                                </th>
+                                <td mat-cell *matCellDef="let row">
+                                    {{row.item_description}}
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="item_code">
+                                <th mat-header-cell *matHeaderCellDef>
+                                    Item Code
+                                </th>
+                                <td mat-cell *matCellDef="let row">
+                                    {{row.item_code}}
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="item_flavour">
+                                <th mat-header-cell *matHeaderCellDef>
+                                    Item Flavour
+                                </th>
+                                <td mat-cell *matCellDef="let row">
+                                    {{row.item_flavour}}
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="action">
+                                <th mat-header-cell *matHeaderCellDef>
+                                    Action
+                                </th>
+
+                                <td mat-cell *matCellDef="let row">
+
+                                    <button mat-icon-button color="primary">
+                                        <mat-icon>edit</mat-icon>
+                                    </button>
+
+                                    <button mat-icon-button color="warn">
+                                        <mat-icon>delete</mat-icon>
+                                    </button>
+
+                                </td>
+                            </ng-container>
+
+                            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                        </table>
+
+                        <mat-paginator [pageSize]="5" [pageSizeOptions]="[5,10,25,50]">
+                        </mat-paginator>
+
+                    </div>
+
+                </mat-card-content>
+
+            </mat-card>
+        </div>
+    </div>
+</div>
