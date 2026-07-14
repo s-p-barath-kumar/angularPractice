@@ -1,0 +1,58 @@
+<div class="login-wrapper">
+  <div class="card login-card border-0 shadow-lg">
+    <div class="card-body p-4 my-3">
+      
+      <div class="text-center mb-4">
+        <img src="../../../assets/image.png" alt="logo" class="p-2">
+        <h5 class="mb-2 text-white">HAPIPOLA WMS</h5>
+        <small class="text-white">SIGN IN TO CONTINUE</small>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+        <div class="mb-3 d-flex">
+          <div class="input-contain col-md-10">
+
+            <input type="email" class="form-control" formControlName="email" placeholder="Enter Username"
+              [ngClass]="{'is-invalid': invalidCheck && loginForm.get('email')?.invalid}">
+
+            <div class="invalid-feedback" *ngIf="loginForm.get('email')?.errors?.required">
+              Username is required
+            </div>
+
+            <div class="invalid-feedback" *ngIf="loginForm.get('email')?.errors?.email">
+              Invalid email
+            </div>
+          </div>
+          <div class="col-md-2 border-0 bg-transparent d-flex justify-content-center pt-1">
+            <mat-icon>email</mat-icon>
+          </div>
+        </div>
+
+        <div class="mb-3 d-flex">
+          <div class="input-contain col-md-10">
+            <input [type]="passwordVisibility ? 'text' : 'password'" class="form-control" formControlName="password"
+              placeholder="Password" [ngClass]="{'is-invalid': invalidCheck && loginForm.get('password')?.invalid}">
+
+            <div class="invalid-feedback" *ngIf="loginForm.get('password')?.errors?.required">
+              Password is required
+            </div>
+          </div>
+          <div class="col-md-2 border-0 bg-transparent d-flex justify-content-center pt-1">
+            <mat-icon>lock</mat-icon>
+          </div>
+        </div>
+
+        <button *ngIf="!isLoading" type="submit" class="btn btn-primary w-100 py-2 my-2">
+          Login
+        </button>
+
+        <div *ngIf="isLoading" class="text-center">
+          <app-loading-spinner></app-loading-spinner>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>

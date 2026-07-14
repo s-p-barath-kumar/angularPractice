@@ -1,0 +1,187 @@
+<div class="dashboard">
+    <div class="card box1">
+        <div class="row">
+            <div class="col-md-6 p-4 d-flex flex-column align-items-center justify-content-center">
+                <img src="../../../assets/profilePic.png" alt="logo" class="w-75">
+                <h1>Julee Cruise</h1>
+            </div>
+            <div class="col-md-6 p-4">
+                <h1>{{name}}</h1>
+                <p class="fs-6">{{role}}</p>
+                <p class="fs-6">{{portfolioWeb}}</p>
+                <mat-chip-list>
+                    <mat-chip *ngFor="let chip of skills">{{chip}}</mat-chip>
+                </mat-chip-list>
+            </div>
+        </div>
+    </div>
+
+    <div class="card box2">
+        <div class="row p-2">
+
+            <h2>Files</h2>
+            <mat-tab-group>
+                <mat-tab label="First Tab">
+                    <div class="d-flex m-3 justify-content-between">
+                        <img src="../../../assets/folderIcon/Turquoise.png" alt="folderImg" class="folderImg">
+                        <img src="../../../assets/folderIcon/Pink.png" alt="folderImg" class="folderImg">
+                        <img src="../../../assets/folderIcon/Lime.png" alt="folderImg" class="folderImg">
+                        <img src="../../../assets/folderIcon/Yellow.png" alt="folderImg" class="folderImg">
+                    </div>
+                </mat-tab>
+                <mat-tab label="Second Tab">
+                    <div class="d-flex m-3 justify-content-between">
+                        <img src="../../../assets/folderIcon/Turquoise.png" alt="folderImg" class="folderImg">
+                        <img src="../../../assets/folderIcon/Pink.png" alt="folderImg" class="folderImg">
+                        <img src="../../../assets/folderIcon/Lime.png" alt="folderImg" class="folderImg">
+                        <img src="../../../assets/folderIcon/Yellow.png" alt="folderImg" class="folderImg">
+                    </div>
+                </mat-tab>
+                <mat-tab label="Third Tab">
+                    <div class="d-flex m-3 justify-content-between">
+                        <img src="../../../assets/folderIcon/Turquoise.png" alt="folderImg" class="folderImg">
+                        <img src="../../../assets/folderIcon/Pink.png" alt="folderImg" class="folderImg">
+                        <img src="../../../assets/folderIcon/Lime.png" alt="folderImg" class="folderImg">
+                        <img src="../../../assets/folderIcon/Yellow.png" alt="folderImg" class="folderImg">
+                    </div>
+                </mat-tab>
+            </mat-tab-group>
+        </div>
+    </div>
+
+    <div class="card box3">
+        <div class="p-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="mb-0 fw-bold">Media</h6>
+                <small class="text-muted">
+                    Daily <i class="bi bi-caret-down-fill"></i>
+                </small>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 d-flex flex-column align-items-center">
+                    <mat-icon class="media-icon" style="background-color: #bbf7e3; color: #76c7ac;">
+                        insert_drive_file</mat-icon>
+                    <p>{{total_post}}</p>
+                    <p>Posts</p>
+                </div>
+                <div class="col-md-6 d-flex flex-column align-items-center">
+                    <mat-icon class="media-icon" style="background-color: #fec0d9; color: #d897b0;">file_copy</mat-icon>
+                    <p>{{total_project}}</p>
+                    <p>Projects</p>
+                </div>
+                <div class="col-md-6 d-flex flex-column align-items-center">
+                    <mat-icon class="media-icon" style="background-color: #d7daf9; color: #9ea1db;">people</mat-icon>
+                    <p>{{total_followers}}</p>
+                    <p>Followers</p>
+                </div>
+                <div class="col-md-6 d-flex flex-column align-items-center">
+                    <mat-icon class="media-icon"
+                        style="background-color: #f8e4c9; color: #e0c680;">person_add</mat-icon>
+                    <p>{{total_following}}</p>
+                    <p>Following</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card box4">
+        <div class="p-3">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="mb-0 fw-bold">Projects</h6>
+                <small class="text-muted">
+                    Daily <i class="bi bi-caret-down-fill"></i>
+                </small>
+            </div>
+
+            <apx-chart [series]="chartOptions.series" [chart]="chartOptions.chart" [labels]="chartOptions.labels"
+                [colors]="chartOptions.colors" [legend]="chartOptions.legend" [plotOptions]="chartOptions.plotOptions"
+                [dataLabels]="chartOptions.dataLabels">
+            </apx-chart>
+
+        </div>
+    </div>
+
+    <div class="card box5">
+        <div class="row p-2">
+            <h2>Files</h2>
+            <mat-tab-group>
+                <mat-tab label="Today">
+                    <div class="d-flex flex-column m-3 justify-content-between">
+                        <div *ngFor="let task of task_list" class="d-flex justify-content-between p-3 border-bottom">
+                            <div>{{task.time}} <span>&bull;</span> {{task.disc}}</div>
+                            <mat-icon>more_vert</mat-icon>
+                        </div>
+                    </div>
+                </mat-tab>
+                <mat-tab label="This Week">
+                    <div class="d-flex m-3 justify-content-between">
+                    </div>
+                </mat-tab>
+                <mat-tab label="This Month">
+                    <div class="d-flex m-3 justify-content-between">
+                    </div>
+                </mat-tab>
+            </mat-tab-group>
+        </div>
+    </div>
+
+    <div class="card box6">
+        <mat-card>
+            <mat-calendar (selectedChange)="selected = $event"></mat-calendar>
+        </mat-card>
+    </div>
+
+    <div class="card box7">
+        <h2 class="p-1 m-0 text-gray">Top 5 React Native Stater Kids</h2>
+        <div class="row">
+            <div class="col-md-6 p-4 d-flex flex-column align-items-center justify-content-center">
+                <img src="../../../assets/articleImg.png" alt="logo" class="w-100">
+            </div>
+            <div class="col-md-6 p-4">
+                <p style="font-size: 10px; color: gray;">{{article_title}}</p>
+                <p style="font-size: 12px;">{{article_discription}}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card box8">
+        <div class="views-card">
+
+            <div class="d-flex justify-content-between">
+
+                <div>
+
+                    <h6>Views</h6>
+
+                    <h2>
+                        7.156
+                        <mat-icon class="text-success">trending_up</mat-icon>
+                    </h2>
+
+                    <small class="text-success">7.2%</small>
+
+                </div>
+
+                <mat-icon>more_vert</mat-icon>
+
+            </div>
+
+            <div class="d-flex justify-content-between align-items-end mt-3 gap-3">
+
+                <button class="btn btn-outline-primary btn-sm">
+                    See More
+                </button>
+
+                <apx-chart [series]="areaChart.series" [chart]="areaChart.chart" [stroke]="areaChart.stroke"
+                    [fill]="areaChart.fill" [colors]="areaChart.colors" [grid]="areaChart.grid"
+                    [xaxis]="areaChart.xaxis" [yaxis]="areaChart.yaxis" [tooltip]="areaChart.tooltip"
+                    [dataLabels]="areaChart.dataLabels">
+                </apx-chart>
+
+            </div>
+
+        </div>
+    </div>
+</div>

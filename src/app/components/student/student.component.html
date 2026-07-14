@@ -1,0 +1,58 @@
+<div class="screen">
+
+  <div>
+
+    <mat-toolbar class="bg-white">
+      <button mat-icon-button (click)="toggleMenu()">
+        <mat-icon>{{ isExpanded ? 'close' : 'menu' }}</mat-icon>
+      </button>
+
+      <button matIconButton class="border-0 bg-transparent ">
+        <mat-icon class="customIconSize">person_outline</mat-icon>
+      </button>
+      <div>
+        <span class=" rounded-pill bg-info text-white px-1 py-1" style="font-size: 12px;">
+          User
+        </span>
+      </div>
+      <span class="example-spacer"></span>
+      <button matIconButton class="border-0 bg-transparent ">
+        <mat-icon class="customIconSize">notifications_none</mat-icon>
+      </button>
+      <button matIconButton class="border-0 bg-transparent ">
+        <mat-icon class="customIconSize">power_settings_new</mat-icon>
+      </button>
+      <button matIconButton class="border-0 bg-transparent ">
+        <mat-icon class="customIconSize">fullscreen</mat-icon>
+      </button>
+    </mat-toolbar>
+
+    <mat-sidenav-container>
+      <mat-sidenav mode="side" opened [style.width.px]="isExpanded ? 170 : 60" class="nav-container">
+
+        <mat-nav-list class="sidebar-menu">
+
+          <a mat-list-item routerLink="loose-pallet" class="menu-item">
+            <mat-icon>speed</mat-icon>
+            <span *ngIf="isExpanded" class="px-3 text-white" style="font-size: 14px;">loose Pallet</span>
+          </a>
+
+          <a mat-list-item routerLink="profile" class="menu-item">
+            <mat-icon>person</mat-icon>
+            <span *ngIf="isExpanded" class="px-3 text-white" style="font-size: 14px;">Profile</span>
+          </a>
+        </mat-nav-list>
+
+      </mat-sidenav>
+      <mat-sidenav-content>
+
+        <router-outlet></router-outlet>
+
+      </mat-sidenav-content>
+
+    </mat-sidenav-container>
+
+  </div>
+
+
+</div>

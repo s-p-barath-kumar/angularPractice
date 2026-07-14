@@ -1,0 +1,84 @@
+<div>
+    <div class="box-model border shadow-lg p-3 bg-body">
+        <h5>Loose Palleting</h5>
+
+        <div class="row">
+
+            <div class="col-md-3 my-3" style="align-items: center;">
+                <label style="font-weight: 500; font-size: 11px;">Pallet No</label>
+                <input type="text" (keyup.enter)="getLoosePallet()" name="pallet_no" aria-label="small"
+                    class="form-control small-input form-control-sm" [(ngModel)]="filters.pallet_no">
+            </div>
+
+            <div class="col-md-3 my-3" style="align-items: center;">
+                <label style="font-weight: 500; font-size: 11px;">Bin location</label>
+                <!-- <select name="bin_location" class="form-control small-input form-control-sm" [(ngModel)]="bin_location">
+                    <option value="?" selected="selected"></option>
+                    <option *ngFor="let loc of bin_location_list">{{loc}}</option>
+                </select> -->
+
+                <ng-select [items]="bin_location_list" [(ngModel)]="bin_location" [searchable]="true"
+                    [clearable]="false" class="form-control">
+                </ng-select>
+            </div>
+
+        </div>
+
+        <div class="modal-footer justify-content-center gap-3">
+
+            <button class="btn btn-primary" (click)="applyFilters()" data-bs-dismiss="modal">
+                Update
+            </button>
+
+            <button class="btn btn-primary" (click)="clearFilters()">
+                Reset
+            </button>
+        </div>
+
+    </div>
+    <div class="box-model border shadow-lg">
+
+        <div class="table-responsive">
+
+            <table class="table">
+
+                <thead>
+                    <tr>
+                        <th>S. No</th>
+                        <th>Pallet No</th>
+                        <th>Bin Location</th>
+                        <th>item Name</th>
+                        <th>SQM</th>
+                        <th>Item ID</th>
+                        <th>Current SQM</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr *ngFor="let row of dataSource; let i = index"
+                        (click)="setLoc(row.exchange_point_wh_location_code)">
+                        <td>{{i + 1}}</td>
+                        <td>{{ row.pallet_no || '-' }}</td>
+                        <td>{{ row.exchange_point_wh_location_code || '-' }}</td>
+                        <td>{{ row.item_name || '-' }}</td>
+                        <td>{{ row.item_weight || '-' }}</td>
+                        <td>{{ row.item_id || '-' }}</td>
+                        <td><input type="text" name="current_sqm" aria-label="small"
+                                class="form-control small-input form-control-sm" [(ngModel)]="row.current_cfc">
+                        </td>
+                    </tr>
+
+                    <tr *ngIf="dataSource.length === 0">
+                        <td colspan="7" class="no-data">
+                            No Records Found
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+</div>
