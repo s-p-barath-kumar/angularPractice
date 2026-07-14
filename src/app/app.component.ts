@@ -7,10 +7,6 @@ import { MatSidenav } from '@angular/material/sidenav';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  isExpanded = false;
 
-  toggleMenu() {
-    this.isExpanded = !this.isExpanded;
-  }
 
 }

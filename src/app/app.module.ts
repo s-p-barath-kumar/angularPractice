@@ -25,6 +25,17 @@ import { MatInputModule } from '@angular/material/input';
 import { StudentListComponent } from './components/student-list/student-list.component';
 import { HttpClientModule } from '@angular/common/http';
 import { InvoiceDetailsComponent } from './components/invoice-details/invoice-details.component';
+import { MatChipsModule } from '@angular/material/chips';
+import { LoginComponent } from './components/login/login.component';
+import { AdminComponent } from './components/admin/admin.component';
+import { ReactiveFormsModule } from '@angular/forms';
+import { LoosePalletComponent } from './components/loose-pallet/loose-pallet.component';
+import { StudentProfileComponent } from './components/student-profile/student-profile.component';
+import { StudentComponent } from './components/student/student.component';
+import { MatTabsModule } from '@angular/material/tabs';
+import { NgApexchartsModule } from 'ng-apexcharts';
+import {MatDatepickerModule} from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
 
 @NgModule({
   declarations: [
@@ -33,7 +44,12 @@ import { InvoiceDetailsComponent } from './components/invoice-details/invoice-de
     HomeComponent,
     ConsignmentComponent,
     StudentListComponent,
-    InvoiceDetailsComponent
+    InvoiceDetailsComponent,
+    LoginComponent,
+    AdminComponent,
+    LoosePalletComponent,
+    StudentProfileComponent,
+    StudentComponent
   ],
   imports: [
     BrowserModule,
@@ -53,6 +69,12 @@ import { InvoiceDetailsComponent } from './components/invoice-details/invoice-de
     MatCardModule,
     MatRadioModule,
     MatInputModule,
+    ReactiveFormsModule,
+    MatChipsModule,
+    MatTabsModule,
+    NgApexchartsModule,
+    MatDatepickerModule,
+    MatNativeDateModule
   ],
   providers: [],
   bootstrap: [AppComponent]
